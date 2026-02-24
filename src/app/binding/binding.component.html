@@ -1,0 +1,31 @@
+<div class="binding-container">
+  <div class="binding-header">
+    <h1>Angular Data Binding</h1>
+    <p>Explore different types of data binding in Angular</p>
+  </div>
+
+  <div class="tab-navigation">
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'one-way'"
+      (click)="setActiveTab('one-way')">
+      One-Way Binding
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'two-way'"
+      (click)="setActiveTab('two-way')">
+      Two-Way Binding
+    </button>
+  </div>
+
+  <div class="tab-content">
+    <div *ngIf="activeTab === 'one-way'" class="tab-panel">
+      <app-one-way-binding></app-one-way-binding>
+    </div>
+    
+    <div *ngIf="activeTab === 'two-way'" class="tab-panel">
+      <app-two-way-binding></app-two-way-binding>
+    </div>
+  </div>
+</div>

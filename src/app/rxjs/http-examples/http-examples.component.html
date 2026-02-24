@@ -1,0 +1,196 @@
+<div class="http-examples-demo">
+  <h2>HTTP Examples with RxJS</h2>
+  <p class="description">Learn how to handle HTTP requests using RxJS observables and operators.</p>
+  
+  <!-- 1. Basic HTTP Requests -->
+  <div class="demo-section">
+    <h3>1. Basic HTTP Requests</h3>
+    <div class="demo-item">
+      <h4>Load Users</h4>
+      <button (click)="loadUsers()" class="demo-button" [disabled]="loadingUsers">
+        {{ loadingUsers ? 'Loading...' : 'Load Users' }}
+      </button>
+      <button (click)="clearUsers()" class="demo-button clear-button">Clear</button>
+      <div class="data-display" *ngIf="users.length > 0">
+        <strong>Users ({{ users.length }}):</strong>
+        <div class="data-list">
+          <div *ngFor="let user of users.slice(0, 3)" class="data-item">
+            {{ user.name }} ({{ user.email }})
+          </div>
+          <div *ngIf="users.length > 3" class="data-item">... and {{ users.length - 3 }} more</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Load Posts</h4>
+      <button (click)="loadPosts()" class="demo-button" [disabled]="loadingPosts">
+        {{ loadingPosts ? 'Loading...' : 'Load Posts' }}
+      </button>
+      <button (click)="clearPosts()" class="demo-button clear-button">Clear</button>
+      <div class="data-display" *ngIf="posts.length > 0">
+        <strong>Posts ({{ posts.length }}):</strong>
+        <div class="data-list">
+          <div *ngFor="let post of posts.slice(0, 3)" class="data-item">
+            {{ post.title }}
+          </div>
+          <div *ngIf="posts.length > 3" class="data-item">... and {{ posts.length - 3 }} more</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Load Comments</h4>
+      <button (click)="loadComments()" class="demo-button" [disabled]="loadingComments">
+        {{ loadingComments ? 'Loading...' : 'Load Comments' }}
+      </button>
+      <button (click)="clearComments()" class="demo-button clear-button">Clear</button>
+      <div class="data-display" *ngIf="comments.length > 0">
+        <strong>Comments ({{ comments.length }}):</strong>
+        <div class="data-list">
+          <div *ngFor="let comment of comments.slice(0, 3)" class="data-item">
+            {{ comment.body }}
+          </div>
+          <div *ngIf="comments.length > 3" class="data-item">... and {{ comments.length - 3 }} more</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 2. Error Handling -->
+  <div class="demo-section">
+    <h3>2. Error Handling</h3>
+    <div class="demo-item">
+      <h4>HTTP with Error Handling</h4>
+      <button (click)="loadWithErrorHandling()" class="demo-button">Load with Error Handling</button>
+      <div class="error-display" *ngIf="errorMessage">
+        <strong>Error:</strong> {{ errorMessage }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>HTTP with Retry</h4>
+      <button (click)="loadWithRetry()" class="demo-button">Load with Retry</button>
+      <div class="error-display" *ngIf="errorMessage">
+        <strong>Error:</strong> {{ errorMessage }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>HTTP with Timeout</h4>
+      <button (click)="loadWithTimeout()" class="demo-button">Load with Timeout</button>
+      <div class="error-display" *ngIf="errorMessage">
+        <strong>Error:</strong> {{ errorMessage }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 3. HTTP with Operators -->
+  <div class="demo-section">
+    <h3>3. HTTP with Operators</h3>
+    <div class="demo-item">
+      <h4>HTTP with Map Operator</h4>
+      <button (click)="loadWithOperators()" class="demo-button">Load with Operators</button>
+      <p><em>Check console for filtered results</em></p>
+    </div>
+    
+    <div class="demo-item">
+      <h4>HTTP with SwitchMap</h4>
+      <button (click)="demonstrateHttpOperators()" class="demo-button">Demonstrate SwitchMap</button>
+      <p><em>Check console for results</em></p>
+    </div>
+  </div>
+  
+  <!-- 4. Search Functionality -->
+  <div class="demo-section">
+    <h3>4. Search Functionality</h3>
+    <div class="demo-item">
+      <h4>Search Users</h4>
+      <div class="search-group">
+        <input [(ngModel)]="searchTerm" placeholder="Search users..." class="demo-input">
+        <button (click)="searchUsers()" class="demo-button">Search</button>
+        <button (click)="clearSearch()" class="demo-button clear-button">Clear</button>
+      </div>
+      <div class="data-display" *ngIf="searchResults.length > 0">
+        <strong>Search Results ({{ searchResults.length }}):</strong>
+        <div class="data-list">
+          <div *ngFor="let result of searchResults" class="data-item">
+            {{ result.name }} ({{ result.email }})
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 5. Error Handling Demo -->
+  <div class="demo-section">
+    <h3>5. Error Handling Demo</h3>
+    <div class="demo-item">
+      <h4>HTTP Error Handling</h4>
+      <button (click)="demonstrateHttpErrorHandling()" class="demo-button">Demonstrate Error Handling</button>
+      <p><em>Check console for error handling</em></p>
+    </div>
+  </div>
+  
+  <!-- 6. Controls -->
+  <div class="demo-section">
+    <h3>6. Controls</h3>
+    <div class="demo-item">
+      <button (click)="clearAll()" class="demo-button clear-button">Clear All Data</button>
+    </div>
+  </div>
+  
+  <!-- 7. Code Examples -->
+  <div class="demo-section">
+    <h3>7. Code Examples</h3>
+    <div class="code-examples">
+      <div class="code-block">
+        <h4>Basic HTTP Request:</h4>
+        <pre><code>this.http.get&lt;any[]&gt;('http://localhost:3000/users')
+  .subscribe(users => &#123;
+    this.users = users;
+  &#125;);</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>HTTP with Error Handling:</h4>
+        <pre><code>this.http.get&lt;any[]&gt;('http://localhost:3000/users')
+  .pipe(
+    catchError(error => &#123;
+      this.errorMessage = 'Failed to load users';
+      return of([]);
+    &#125;)
+  )
+  .subscribe(users => &#123;
+    this.users = users;
+  &#125;);</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>HTTP with Retry:</h4>
+        <pre><code>this.http.get&lt;any[]&gt;('http://localhost:3000/users')
+  .pipe(
+    retry(3),
+    catchError(error => &#123;
+      return of([]);
+    &#125;)
+  )
+  .subscribe(users => &#123;
+    this.users = users;
+  &#125;);</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>HTTP with Operators:</h4>
+        <pre><code>this.http.get&lt;any[]&gt;('http://localhost:3000/users')
+  .pipe(
+    map(users => users.filter(user => user.id &lt;= 5)),
+    catchError(error => of([]))
+  )
+  .subscribe(filteredUsers => &#123;
+    this.users = filteredUsers;
+  &#125;);</code></pre>
+      </div>
+    </div>
+  </div>
+</div>

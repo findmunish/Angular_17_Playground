@@ -1,0 +1,55 @@
+<div class="pipes-container">
+  <h2>Angular Pipes Demo</h2>
+  <p>Explore different types of Angular pipes and their implementations.</p>
+  
+  <div class="tabs">
+    <button 
+      *ngFor="let tab of tabs" 
+      (click)="selectTab(tab.id)"
+      [class.active]="activeTab === tab.id"
+      class="tab-button">
+      {{ tab.name }}
+    </button>
+  </div>
+  
+  <div class="tab-content">
+    <div *ngIf="activeTab === 'builtin'">
+      <h3>Built-in Pipes</h3>
+      <div class="pipe-buttons">
+        <button (click)="selectBuiltInPipe('text')" [class.active]="activeBuiltInPipe === 'text'" class="pipe-btn">Text Pipes</button>
+        <button (click)="selectBuiltInPipe('number')" [class.active]="activeBuiltInPipe === 'number'" class="pipe-btn">Number & Currency</button>
+        <button (click)="selectBuiltInPipe('date')" [class.active]="activeBuiltInPipe === 'date'" class="pipe-btn">Date & Time</button>
+        <button (click)="selectBuiltInPipe('json')" [class.active]="activeBuiltInPipe === 'json'" class="pipe-btn">JSON Pipe</button>
+        <button (click)="selectBuiltInPipe('async')" [class.active]="activeBuiltInPipe === 'async'" class="pipe-btn">Async Pipe</button>
+      </div>
+      
+      <div class="pipe-demo">
+        <app-text-pipes *ngIf="activeBuiltInPipe === 'text'"></app-text-pipes>
+        <app-number-currency-pipes *ngIf="activeBuiltInPipe === 'number'"></app-number-currency-pipes>
+        <app-date-time-pipes *ngIf="activeBuiltInPipe === 'date'"></app-date-time-pipes>
+        <app-json-pipe *ngIf="activeBuiltInPipe === 'json'"></app-json-pipe>
+        <app-async-pipe *ngIf="activeBuiltInPipe === 'async'"></app-async-pipe>
+      </div>
+    </div>
+    
+    <div *ngIf="activeTab === 'chaining'">
+      <app-chaining-pipes></app-chaining-pipes>
+    </div>
+    
+    <div *ngIf="activeTab === 'parameters'">
+      <app-pipe-parameters></app-pipe-parameters>
+    </div>
+    
+    <div *ngIf="activeTab === 'custom'">
+      <app-custom-pipes></app-custom-pipes>
+    </div>
+    
+    <div *ngIf="activeTab === 'pure-impure'">
+      <app-pure-impure-pipes></app-pure-impure-pipes>
+    </div>
+    
+    <div *ngIf="activeTab === 'best-practices'">
+      <app-pipes-best-practices></app-pipes-best-practices>
+    </div>
+  </div>
+</div>

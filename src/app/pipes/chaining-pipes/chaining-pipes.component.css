@@ -1,0 +1,175 @@
+.chaining-pipes-demo {
+  padding: 1rem;
+}
+
+h3 {
+  color: #1976d2;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.description {
+  text-align: center;
+  color: #666;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.demo-section {
+  background: white;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #1976d2;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.demo-section h4 {
+  color: #1976d2;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.demo-item {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.demo-item p {
+  margin: 0.5rem 0;
+  font-family: 'Courier New', monospace;
+}
+
+.json-output {
+  background: #2d3748;
+  color: #e2e8f0;
+  padding: 1rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  border: 1px solid #4a5568;
+  margin: 0.5rem 0;
+}
+
+.interactive-demo {
+  background: #e3f2fd;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid #1976d2;
+}
+
+.input-group {
+  margin-bottom: 1rem;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+  color: #1976d2;
+}
+
+.text-input, .number-input {
+  width: 100%;
+  padding: 0.75rem;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.text-input:focus, .number-input:focus {
+  outline: none;
+  border-color: #1976d2;
+}
+
+.chain-controls {
+  background: white;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+}
+
+.chain-controls h5 {
+  color: #1976d2;
+  margin-bottom: 1rem;
+}
+
+.pipe-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.pipe-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.pipe-option input[type="checkbox"] {
+  margin: 0;
+}
+
+.slice-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.slice-controls label {
+  font-weight: bold;
+  color: #1976d2;
+}
+
+.slice-controls .number-input {
+  width: 80px;
+}
+
+.chain-result {
+  background: white;
+  padding: 1rem;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.chain-result h5 {
+  color: #1976d2;
+  margin-bottom: 0.5rem;
+}
+
+.result-display {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+}
+
+.tips {
+  background: #f3e5f5;
+  padding: 1rem;
+  border-radius: 4px;
+  border: 1px solid #e1bee7;
+}
+
+.tips ul {
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.tips li {
+  margin-bottom: 0.5rem;
+  color: #4a148c;
+}
+
+.tips strong {
+  color: #1976d2;
+}

@@ -1,0 +1,103 @@
+<div class="custom-pipes-demo">
+  <h3>Custom Pipes Demo</h3>
+  <p class="description">Learn how to create and use custom pipes in Angular applications.</p>
+  
+  <div class="demo-section">
+    <h4>Reverse Text Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original:</strong> {{ originalText }}</p>
+      <p><strong>Reversed:</strong> {{ originalText | reverse }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Capitalize First Letter Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original:</strong> {{ textToCapitalize }}</p>
+      <p><strong>Capitalized:</strong> {{ textToCapitalize | capitalize }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Truncate Text Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original:</strong> {{ longText }}</p>
+      <p><strong>Truncated (20 chars):</strong> {{ longText | truncate:20 }}</p>
+      <p><strong>Truncated (50 chars):</strong> {{ longText | truncate:50 }}</p>
+      <p><strong>Truncated (100 chars):</strong> {{ longText | truncate:100 }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Filter Array Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original Array:</strong></p>
+      <pre class="json-output">{{ items | json }}</pre>
+      <p><strong>Filtered by 'name' containing 'a':</strong></p>
+      <pre class="json-output">{{ items | filter:'name':'a' | json }}</pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Sort Array Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original Array:</strong></p>
+      <pre class="json-output">{{ numbers | json }}</pre>
+      <p><strong>Sorted Ascending:</strong></p>
+      <pre class="json-output">{{ numbers | sort:'asc' | json }}</pre>
+      <p><strong>Sorted Descending:</strong></p>
+      <pre class="json-output">{{ numbers | sort:'desc' | json }}</pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Interactive Custom Pipes</h4>
+    <div class="interactive-demo">
+      <div class="input-group">
+        <label for="customInput">Enter text to transform:</label>
+        <input 
+          type="text" 
+          id="customInput" 
+          [(ngModel)]="userInput" 
+          placeholder="Type something here..."
+          class="text-input">
+      </div>
+      
+      <div class="pipe-options">
+        <h5>Available Custom Pipes:</h5>
+        <div class="result-item">
+          <span class="label">Reverse:</span>
+          <span class="value">{{ userInput | reverse }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Capitalize:</span>
+          <span class="value">{{ userInput | capitalize }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Truncate (10):</span>
+          <span class="value">{{ userInput | truncate:10 }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Custom Pipe Implementation</h4>
+    <div class="code-example">
+      <h5>Example: Reverse Pipe</h5>
+      <pre class="code-block">
+import &#123; Pipe, PipeTransform &#125; from '&#64;angular/core';
+
+&#64;Pipe(&#123;
+  name: 'reverse'
+&#125;)
+export class ReversePipe implements PipeTransform &#123;
+  transform(value: string): string &#123;
+    if (!value) return '';
+    return value.split('').reverse().join('');
+  &#125;
+&#125;
+      </pre>
+    </div>
+  </div>
+</div>

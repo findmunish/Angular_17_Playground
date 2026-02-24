@@ -1,0 +1,167 @@
+<div class="subjects-demo">
+  <h2>RxJS Subjects</h2>
+  <p class="description">Learn about Subjects - the bridge between Observables and Observers.</p>
+  
+  <!-- 1. Subject -->
+  <div class="demo-section">
+    <h3>1. Subject</h3>
+    <div class="demo-item">
+      <h4>Basic Subject</h4>
+      <div class="input-group">
+        <input [(ngModel)]="subjectInput" placeholder="Enter value" class="demo-input">
+        <button (click)="emitSubject()" class="demo-button">Emit</button>
+        <button (click)="clearSubjectValues()" class="demo-button clear-button">Clear</button>
+      </div>
+      <div class="values-display">
+        <strong>Subject Values:</strong> {{ subjectValues.join(', ') }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 2. BehaviorSubject -->
+  <div class="demo-section">
+    <h3>2. BehaviorSubject</h3>
+    <div class="demo-item">
+      <h4>BehaviorSubject with Initial Value</h4>
+      <div class="input-group">
+        <input [(ngModel)]="behaviorInput" placeholder="Enter value" class="demo-input">
+        <button (click)="emitBehaviorSubject()" class="demo-button">Emit</button>
+        <button (click)="getBehaviorSubjectValue()" class="demo-button">Get Current Value</button>
+        <button (click)="clearBehaviorSubjectValues()" class="demo-button clear-button">Clear</button>
+      </div>
+      <div class="values-display">
+        <strong>BehaviorSubject Values:</strong> {{ behaviorSubjectValues.join(', ') }}
+        <br>
+        <strong>Current Value:</strong> {{ currentBehaviorValue }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 3. ReplaySubject -->
+  <div class="demo-section">
+    <h3>3. ReplaySubject</h3>
+    <div class="demo-item">
+      <h4>ReplaySubject with Buffer</h4>
+      <div class="input-group">
+        <input [(ngModel)]="replayInput" placeholder="Enter value" class="demo-input">
+        <button (click)="emitReplaySubject()" class="demo-button">Emit</button>
+        <button (click)="completeReplaySubject()" class="demo-button">Complete</button>
+        <button (click)="clearReplaySubjectValues()" class="demo-button clear-button">Clear</button>
+      </div>
+      <div class="values-display">
+        <strong>ReplaySubject Values:</strong> {{ replaySubjectValues.join(', ') }}
+        <br>
+        <strong>Current Value:</strong> {{ currentReplayValue }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 4. AsyncSubject -->
+  <div class="demo-section">
+    <h3>4. AsyncSubject</h3>
+    <div class="demo-item">
+      <h4>AsyncSubject - Emits Last Value on Complete</h4>
+      <div class="input-group">
+        <input [(ngModel)]="asyncInput" placeholder="Enter value" class="demo-input">
+        <button (click)="emitAsyncSubject()" class="demo-button">Emit</button>
+        <button (click)="completeAsyncSubject()" class="demo-button">Complete</button>
+        <button (click)="clearAsyncSubjectValues()" class="demo-button clear-button">Clear</button>
+      </div>
+      <div class="values-display">
+        <strong>AsyncSubject Values:</strong> {{ asyncSubjectValues.join(', ') }}
+        <br>
+        <strong>Current Value:</strong> {{ currentAsyncValue }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 5. Demo Methods -->
+  <div class="demo-section">
+    <h3>5. Demo Methods</h3>
+    <div class="demo-item">
+      <h4>Console Demonstrations</h4>
+      <button (click)="demonstrateSubject()" class="demo-button">Demo Subject</button>
+      <button (click)="demonstrateBehaviorSubject()" class="demo-button">Demo BehaviorSubject</button>
+      <button (click)="demonstrateReplaySubject()" class="demo-button">Demo ReplaySubject</button>
+      <button (click)="demonstrateAsyncSubject()" class="demo-button">Demo AsyncSubject</button>
+      <p><em>Check console for output</em></p>
+    </div>
+  </div>
+  
+  <!-- 6. Controls -->
+  <div class="demo-section">
+    <h3>6. Controls</h3>
+    <div class="demo-item">
+      <button (click)="clearAllValues()" class="demo-button clear-button">Clear All Values</button>
+    </div>
+  </div>
+  
+  <!-- 7. Code Examples -->
+  <div class="demo-section">
+    <h3>7. Code Examples</h3>
+    <div class="code-examples">
+      <div class="code-block">
+        <h4>Subject:</h4>
+        <pre><code>const subject = new Subject&lt;string&gt;();
+
+// Subscribe
+subject.subscribe(value => &#123;
+  console.log('Value:', value);
+&#125;);
+
+// Emit values
+subject.next('Hello');
+subject.next('World');</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>BehaviorSubject:</h4>
+        <pre><code>const behaviorSubject = new BehaviorSubject&lt;string&gt;('Initial');
+
+// Subscribe (gets initial value)
+behaviorSubject.subscribe(value => &#123;
+  console.log('Value:', value);
+&#125;);
+
+// Emit new values
+behaviorSubject.next('New Value');
+
+// Get current value
+console.log(behaviorSubject.value);</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>ReplaySubject:</h4>
+        <pre><code>const replaySubject = new ReplaySubject&lt;number&gt;(2);
+
+// Emit values
+replaySubject.next(1);
+replaySubject.next(2);
+replaySubject.next(3);
+
+// Subscribe (gets last 2 values)
+replaySubject.subscribe(value => &#123;
+  console.log('Value:', value);
+&#125;);</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>AsyncSubject:</h4>
+        <pre><code>const asyncSubject = new AsyncSubject&lt;number&gt;();
+
+// Subscribe
+asyncSubject.subscribe(value => &#123;
+  console.log('Value:', value);
+&#125;);
+
+// Emit values
+asyncSubject.next(1);
+asyncSubject.next(2);
+asyncSubject.next(3);
+
+// Complete (emits last value)
+asyncSubject.complete();</code></pre>
+      </div>
+    </div>
+  </div>
+</div>

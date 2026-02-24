@@ -1,0 +1,83 @@
+<div class="json-pipe-demo">
+  <h3>JSON Pipe Demo</h3>
+  <p class="description">The JSON pipe is useful for debugging and displaying complex objects in a readable format.</p>
+  
+  <div class="demo-section">
+    <h4>Simple Object</h4>
+    <div class="demo-item">
+      <p><strong>Original Object:</strong></p>
+      <pre class="json-output">{{ simpleObject | json }}</pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Complex Nested Object</h4>
+    <div class="demo-item">
+      <p><strong>Complex Object:</strong></p>
+      <pre class="json-output">{{ complexObject | json }}</pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Array of Objects</h4>
+    <div class="demo-item">
+      <p><strong>Array:</strong></p>
+      <pre class="json-output">{{ arrayOfObjects | json }}</pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Form Data Example</h4>
+    <div class="demo-item">
+      <p><strong>Form Data:</strong></p>
+      <pre class="json-output">{{ formData | json }}</pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>API Response Example</h4>
+    <div class="demo-item">
+      <p><strong>API Response:</strong></p>
+      <pre class="json-output">{{ apiResponse | json }}</pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Interactive Demo</h4>
+    <div class="interactive-demo">
+      <div class="input-group">
+        <label for="jsonInput">Enter JSON (or leave empty for default):</label>
+        <textarea 
+          id="jsonInput" 
+          [(ngModel)]="userJsonInput" 
+          placeholder='{"name": "John", "age": 30, "city": "New York"}'
+          class="json-textarea"
+          rows="4"></textarea>
+      </div>
+      
+      <button (click)="parseUserJson()" class="parse-btn">Parse JSON</button>
+      
+      <div class="transform-results" *ngIf="parsedUserJson">
+        <h5>Parsed Result:</h5>
+        <pre class="json-output">{{ parsedUserJson | json }}</pre>
+      </div>
+      
+      <div class="error-message" *ngIf="jsonError">
+        <strong>Error:</strong> {{ jsonError }}
+      </div>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Debugging Tips</h4>
+    <div class="tips">
+      <ul>
+        <li>Use <code>{{ '{{ object | json }}' }}</code> to debug object structure</li>
+        <li>Great for displaying API responses in development</li>
+        <li>Shows null, undefined, and function values clearly</li>
+        <li>Useful for form validation debugging</li>
+        <li>Can be used in console.log() for debugging</li>
+      </ul>
+    </div>
+  </div>
+</div>

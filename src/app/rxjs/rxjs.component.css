@@ -1,0 +1,87 @@
+.rxjs-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.rxjs-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.rxjs-header h1 {
+  color: #e91e63;
+  margin-bottom: 10px;
+  font-size: 2.5rem;
+}
+
+.rxjs-header p {
+  color: #7f8c8d;
+  font-size: 1.1rem;
+}
+
+.tab-navigation {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #ecf0f1;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  padding: 15px 20px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #7f8c8d;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  border-radius: 8px 8px 0 0;
+}
+
+.tab-button:hover {
+  color: #e91e63;
+  background-color: #f8f9fa;
+}
+
+.tab-button.active {
+  color: #e91e63;
+  border-bottom-color: #e91e63;
+  background-color: #f8f9fa;
+}
+
+.tab-content {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.tab-panel {
+  padding: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .rxjs-container {
+    padding: 10px;
+  }
+  
+  .rxjs-header h1 {
+    font-size: 2rem;
+  }
+  
+  .tab-navigation {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .tab-button {
+    width: 100%;
+    max-width: 300px;
+    margin: 2px 0;
+  }
+}

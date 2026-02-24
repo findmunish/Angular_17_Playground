@@ -1,0 +1,136 @@
+<div class="basic-observables-demo">
+  <h2>Basic Observables in RxJS</h2>
+  <p class="description">Learn the fundamentals of RxJS observables and how to create them.</p>
+  
+  <!-- 1. Observable Creation -->
+  <div class="demo-section">
+    <h3>1. Observable Creation</h3>
+    <div class="demo-item">
+      <h4>of() - Emit multiple values</h4>
+      <button (click)="subscribeToSimple()" class="demo-button">Subscribe to of()</button>
+      <div class="values-display">
+        <strong>Values:</strong> {{ currentValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>interval() - Emit values at intervals</h4>
+      <button (click)="subscribeToInterval()" class="demo-button">Subscribe to interval()</button>
+      <div class="values-display">
+        <strong>Values:</strong> {{ intervalValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>range() - Emit a range of numbers</h4>
+      <button (click)="subscribeToRange()" class="demo-button">Subscribe to range()</button>
+      <div class="values-display">
+        <strong>Values:</strong> {{ rangeValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>timer() - Emit after delay</h4>
+      <button (click)="subscribeToTimer()" class="demo-button">Subscribe to timer()</button>
+      <div class="values-display">
+        <strong>Values:</strong> {{ timerValues.join(', ') }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 2. From Creation -->
+  <div class="demo-section">
+    <h3>2. From Creation</h3>
+    <div class="demo-item">
+      <h4>from() - Convert to Observable</h4>
+      <button (click)="subscribeToArray()" class="demo-button">Subscribe to from(array)</button>
+      <button (click)="subscribeToPromise()" class="demo-button">Subscribe to from(promise)</button>
+      <div class="values-display">
+        <strong>Array Values:</strong> {{ arrayValues.join(', ') }}
+        <br>
+        <strong>Promise Value:</strong> {{ promiseValue }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 3. Error Handling -->
+  <div class="demo-section">
+    <h3>3. Error Handling</h3>
+    <div class="demo-item">
+      <h4>throwError() - Emit error</h4>
+      <button (click)="subscribeToError()" class="demo-button">Subscribe to throwError()</button>
+      <div class="values-display">
+        <strong>Error Message:</strong> {{ errorMessage }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 4. Observable with Operators -->
+  <div class="demo-section">
+    <h3>4. Observable with Operators</h3>
+    <div class="demo-item">
+      <h4>Chaining Operators</h4>
+      <button (click)="createObservableWithOperators()" class="demo-button">Create Observable with Operators</button>
+      <p><em>Check console for output</em></p>
+    </div>
+  </div>
+  
+  <!-- 5. Manual Creation -->
+  <div class="demo-section">
+    <h3>5. Manual Observable Creation</h3>
+    <div class="demo-item">
+      <h4>Create New Observable</h4>
+      <button (click)="createNewObservable()" class="demo-button">Create New Observable</button>
+      <p><em>Check console for output</em></p>
+    </div>
+  </div>
+  
+  <!-- 6. Controls -->
+  <div class="demo-section">
+    <h3>6. Controls</h3>
+    <div class="demo-item">
+      <button (click)="clearValues()" class="demo-button clear-button">Clear All Values</button>
+    </div>
+  </div>
+  
+  <!-- 7. Code Examples -->
+  <div class="demo-section">
+    <h3>7. Code Examples</h3>
+    <div class="code-examples">
+      <div class="code-block">
+        <h4>Basic Observable Creation:</h4>
+        <pre><code>// of() - Emit multiple values
+const observable$ = of('Hello', 'World', 'RxJS');
+
+// interval() - Emit values at intervals
+const interval$ = interval(1000);
+
+// range() - Emit a range of numbers
+const range$ = range(1, 10);
+
+// timer() - Emit after delay
+const timer$ = timer(2000, 1000);</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>From Creation:</h4>
+        <pre><code>// from() - Convert to Observable
+const array$ = from([1, 2, 3, 4, 5]);
+const promise$ = from(Promise.resolve('Value'));
+
+// Error handling
+const error$ = throwError(() => new Error('Error!'));</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>Subscription:</h4>
+        <pre><code>// Subscribe to observable
+observable$.subscribe(&#123;
+  next: value => console.log('Value:', value),
+  error: error => console.error('Error:', error),
+  complete: () => console.log('Complete')
+&#125;);</code></pre>
+      </div>
+    </div>
+  </div>
+</div>

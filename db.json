@@ -1,0 +1,121 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "John Doe",
+      "email": "john@example.com",
+      "role": "admin",
+      "active": true,
+      "createdAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Jane Smith",
+      "email": "jane@example.com",
+      "role": "user",
+      "active": true,
+      "createdAt": "2024-01-20T14:45:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Bob Johnson",
+      "email": "bob@example.com",
+      "role": "user",
+      "active": false,
+      "createdAt": "2024-01-25T09:15:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Alice Brown",
+      "email": "alice@example.com",
+      "role": "moderator",
+      "active": true,
+      "createdAt": "2024-02-01T16:20:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Charlie Wilson",
+      "email": "charlie@example.com",
+      "role": "user",
+      "active": true,
+      "createdAt": "2024-02-05T11:30:00Z"
+    },
+    {
+      "id": 10,
+      "title": "RXJS",
+      "content": "OBSERVAB;ES",
+      "authorId": 1,
+      "published": true,
+      "createdAt": "2024-02-10T08:00:00Z",
+      "tags": [
+        "angular",
+        "pipes",
+        "tutorial"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "id": 1,
+      "title": "Getting Started with Angular Pipes",
+      "content": "Angular pipes are a great way to transform data in your templates...",
+      "authorId": 1,
+      "published": true,
+      "createdAt": "2024-02-10T08:00:00Z",
+      "tags": [
+        "angular",
+        "pipes",
+        "tutorial"
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Advanced Pipe Techniques",
+      "content": "Learn how to create custom pipes and chain them effectively...",
+      "authorId": 2,
+      "published": true,
+      "createdAt": "2024-02-12T14:30:00Z",
+      "tags": [
+        "angular",
+        "advanced",
+        "custom-pipes"
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Performance Optimization with Pipes",
+      "content": "Understanding pure vs impure pipes and their performance implications...",
+      "authorId": 1,
+      "published": false,
+      "createdAt": "2024-02-15T10:15:00Z",
+      "tags": [
+        "angular",
+        "performance",
+        "optimization"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "id": 1,
+      "postId": 1,
+      "authorId": 2,
+      "content": "Great tutorial! Very helpful.",
+      "createdAt": "2024-02-10T09:30:00Z"
+    },
+    {
+      "id": 2,
+      "postId": 1,
+      "authorId": 3,
+      "content": "Thanks for sharing this knowledge.",
+      "createdAt": "2024-02-10T11:45:00Z"
+    },
+    {
+      "id": 3,
+      "postId": 2,
+      "authorId": 1,
+      "content": "Looking forward to more advanced topics.",
+      "createdAt": "2024-02-12T16:00:00Z"
+    }
+  ]
+}

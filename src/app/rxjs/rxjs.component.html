@@ -1,0 +1,61 @@
+<div class="rxjs-container">
+  <div class="rxjs-header">
+    <h1>RxJS & Observables</h1>
+    <p>Master reactive programming with RxJS in Angular</p>
+  </div>
+
+  <div class="tab-navigation">
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'basic'"
+      (click)="setActiveTab('basic')">
+      Basic Observables
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'operators'"
+      (click)="setActiveTab('operators')">
+      Operators
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'subjects'"
+      (click)="setActiveTab('subjects')">
+      Subjects
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'http'"
+      (click)="setActiveTab('http')">
+      HTTP Examples
+    </button>
+    <button 
+      class="tab-button" 
+      [class.active]="activeTab === 'async'"
+      (click)="setActiveTab('async')">
+      Async Examples
+    </button>
+  </div>
+
+  <div class="tab-content">
+    <div *ngIf="activeTab === 'basic'" class="tab-panel">
+      <app-basic-observables></app-basic-observables>
+    </div>
+    
+    <div *ngIf="activeTab === 'operators'" class="tab-panel">
+      <app-operators></app-operators>
+    </div>
+    
+    <div *ngIf="activeTab === 'subjects'" class="tab-panel">
+      <app-subjects></app-subjects>
+    </div>
+    
+    <div *ngIf="activeTab === 'http'" class="tab-panel">
+      <app-http-examples></app-http-examples>
+    </div>
+    
+    <div *ngIf="activeTab === 'async'" class="tab-panel">
+      <app-async-examples></app-async-examples>
+    </div>
+  </div>
+</div>

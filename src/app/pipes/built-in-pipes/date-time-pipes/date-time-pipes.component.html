@@ -1,0 +1,87 @@
+<div class="date-time-demo">
+  <h3>Date & Time Pipes Demo</h3>
+  
+  <div class="demo-section">
+    <h4>Date Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original:</strong> {{ currentDate }}</p>
+      <p><strong>Short:</strong> {{ currentDate | date:'short' }}</p>
+      <p><strong>Medium:</strong> {{ currentDate | date:'medium' }}</p>
+      <p><strong>Long:</strong> {{ currentDate | date:'long' }}</p>
+      <p><strong>Full:</strong> {{ currentDate | date:'full' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Custom Date Formats</h4>
+    <div class="demo-item">
+      <p><strong>MM/dd/yyyy:</strong> {{ currentDate | date:'MM/dd/yyyy' }}</p>
+      <p><strong>dd/MM/yyyy:</strong> {{ currentDate | date:'dd/MM/yyyy' }}</p>
+      <p><strong>yyyy-MM-dd:</strong> {{ currentDate | date:'yyyy-MM-dd' }}</p>
+      <p><strong>EEEE, MMMM d, y:</strong> {{ currentDate | date:'EEEE, MMMM d, y' }}</p>
+      <p><strong>h:mm a:</strong> {{ currentDate | date:'h:mm a' }}</p>
+      <p><strong>HH:mm:ss:</strong> {{ currentDate | date:'HH:mm:ss' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Time Zone Examples</h4>
+    <div class="demo-item">
+      <p><strong>UTC:</strong> {{ currentDate | date:'medium':'UTC' }}</p>
+      <p><strong>EST:</strong> {{ currentDate | date:'medium':'EST' }}</p>
+      <p><strong>PST:</strong> {{ currentDate | date:'medium':'PST' }}</p>
+      <p><strong>GMT+5:</strong> {{ currentDate | date:'medium':'GMT+5' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Different Date Examples</h4>
+    <div class="demo-item">
+      <p><strong>Birthday:</strong> {{ birthday | date:'fullDate' }}</p>
+      <p><strong>Meeting:</strong> {{ meetingDate | date:'short' }}</p>
+      <p><strong>Deadline:</strong> {{ deadline | date:'medium' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Interactive Demo</h4>
+    <div class="interactive-demo">
+      <div class="input-group">
+        <label for="dateInput">Select a date:</label>
+        <input 
+          type="datetime-local" 
+          id="dateInput" 
+          [(ngModel)]="userDate" 
+          class="date-input">
+      </div>
+      
+      <div class="input-group">
+        <label for="formatSelect">Select format:</label>
+        <select 
+          id="formatSelect" 
+          [(ngModel)]="selectedFormat"
+          class="format-select">
+          <option value="short">Short</option>
+          <option value="medium">Medium</option>
+          <option value="long">Long</option>
+          <option value="full">Full</option>
+          <option value="MM/dd/yyyy">MM/dd/yyyy</option>
+          <option value="dd/MM/yyyy">dd/MM/yyyy</option>
+          <option value="EEEE, MMMM d, y">EEEE, MMMM d, y</option>
+          <option value="h:mm a">h:mm a</option>
+        </select>
+      </div>
+      
+      <div class="transform-results">
+        <div class="result-item">
+          <span class="label">Formatted Date:</span>
+          <span class="value">{{ userDate | date:selectedFormat }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">UTC:</span>
+          <span class="value">{{ userDate | date:selectedFormat:'UTC' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

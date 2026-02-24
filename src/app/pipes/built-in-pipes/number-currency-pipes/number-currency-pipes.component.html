@@ -1,0 +1,88 @@
+<div class="number-currency-demo">
+  <h3>Number & Currency Pipes Demo</h3>
+  
+  <div class="demo-section">
+    <h4>Number Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original:</strong> {{ originalNumber }}</p>
+      <p><strong>Number (2.2-2):</strong> {{ originalNumber | number:'2.2-2' }}</p>
+      <p><strong>Number (1.0-0):</strong> {{ originalNumber | number:'1.0-0' }}</p>
+      <p><strong>Number (3.1-5):</strong> {{ originalNumber | number:'3.1-5' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Currency Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original:</strong> {{ price }}</p>
+      <p><strong>USD:</strong> {{ price | currency:'USD' }}</p>
+      <p><strong>EUR:</strong> {{ price | currency:'EUR' }}</p>
+      <p><strong>GBP:</strong> {{ price | currency:'GBP' }}</p>
+      <p><strong>JPY:</strong> {{ price | currency:'JPY' }}</p>
+      <p><strong>Custom symbol:</strong> {{ price | currency:'USD':'symbol':'1.2-2' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Percent Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original:</strong> {{ percentage }}</p>
+      <p><strong>Percent:</strong> {{ percentage | percent }}</p>
+      <p><strong>Percent (2.0-0):</strong> {{ percentage | percent:'2.0-0' }}</p>
+      <p><strong>Percent (1.1-2):</strong> {{ percentage | percent:'1.1-2' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Decimal Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Original:</strong> {{ decimalNumber }}</p>
+      <p><strong>Decimal (1.0-2):</strong> {{ decimalNumber | number:'1.0-2' }}</p>
+      <p><strong>Decimal (2.2-4):</strong> {{ decimalNumber | number:'2.2-4' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Interactive Demo</h4>
+    <div class="interactive-demo">
+      <div class="input-group">
+        <label for="numberInput">Enter a number:</label>
+        <input 
+          type="number" 
+          id="numberInput" 
+          [(ngModel)]="userNumber" 
+          step="0.01"
+          class="number-input">
+      </div>
+      
+      <div class="input-group">
+        <label for="currencySelect">Select currency:</label>
+        <select 
+          id="currencySelect" 
+          [(ngModel)]="selectedCurrency"
+          class="currency-select">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="JPY">JPY</option>
+          <option value="CAD">CAD</option>
+        </select>
+      </div>
+      
+      <div class="transform-results">
+        <div class="result-item">
+          <span class="label">Number (2.2-2):</span>
+          <span class="value">{{ userNumber | number:'2.2-2' }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Currency:</span>
+          <span class="value">{{ userNumber | currency:selectedCurrency }}</span>
+        </div>
+        <div class="result-item">
+          <span class="label">Percent:</span>
+          <span class="value">{{ userNumber | percent:'1.1-2' }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

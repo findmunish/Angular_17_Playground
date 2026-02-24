@@ -1,0 +1,237 @@
+<div class="async-examples-demo">
+  <h2>Async Examples with RxJS</h2>
+  <p class="description">Master asynchronous programming patterns with RxJS observables.</p>
+  
+  <!-- 1. Basic Async Operations -->
+  <div class="demo-section">
+    <h3>1. Basic Async Operations</h3>
+    <div class="demo-item">
+      <h4>Async Data Loading</h4>
+      <button (click)="loadAsyncData()" class="demo-button">Load Async Data</button>
+      <button (click)="clearAsyncValue()" class="demo-button clear-button">Clear</button>
+      <div class="data-display" *ngIf="asyncValue">
+        <strong>Async Value:</strong> {{ asyncValue }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Interval Data</h4>
+      <button (click)="startInterval()" class="demo-button">Start Interval</button>
+      <button (click)="clearIntervalValues()" class="demo-button clear-button">Clear</button>
+      <div class="data-display" *ngIf="intervalValues.length > 0">
+        <strong>Interval Values:</strong> {{ intervalValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Timer Data</h4>
+      <button (click)="startTimer()" class="demo-button">Start Timer</button>
+      <button (click)="clearTimerValues()" class="demo-button clear-button">Clear</button>
+      <div class="data-display" *ngIf="timerValues.length > 0">
+        <strong>Timer Values:</strong> {{ timerValues.join(', ') }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 2. Real-time Data -->
+  <div class="demo-section">
+    <h3>2. Real-time Data</h3>
+    <div class="demo-item">
+      <h4>Real-time Counter</h4>
+      <div class="data-display">
+        <strong>Real-time Data:</strong> {{ realTimeData }}
+        <br><em>Updates every second</em>
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Mouse Position Tracking</h4>
+      <div class="data-display">
+        <strong>Mouse Position:</strong> X: {{ mousePosition.x }}, Y: {{ mousePosition.y }}
+        <br><em>Move your mouse to see updates</em>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 3. Combination Operators -->
+  <div class="demo-section">
+    <h3>3. Combination Operators</h3>
+    <div class="demo-item">
+      <h4>Combine Latest</h4>
+      <button (click)="demonstrateCombineLatest()" class="demo-button">Demonstrate Combine Latest</button>
+      <button (click)="clearCombinedValues()" class="demo-button clear-button">Clear</button>
+      <div class="data-display" *ngIf="combinedValues.length > 0">
+        <strong>Combined Values:</strong>
+        <div class="data-list">
+          <div *ngFor="let item of combinedValues" class="data-item">
+            {{ item.letter }} - {{ item.number }}
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Fork Join</h4>
+      <button (click)="demonstrateForkJoin()" class="demo-button">Demonstrate Fork Join</button>
+      <button (click)="clearForkedValues()" class="demo-button clear-button">Clear</button>
+      <div class="data-display" *ngIf="forkedValues.length > 0">
+        <strong>Forked Values:</strong> {{ forkedValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Race</h4>
+      <button (click)="demonstrateRace()" class="demo-button">Demonstrate Race</button>
+      <button (click)="clearRaceValues()" class="demo-button clear-button">Clear</button>
+      <div class="data-display" *ngIf="raceValues.length > 0">
+        <strong>Race Values:</strong> {{ raceValues.join(', ') }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 4. Search Functionality -->
+  <div class="demo-section">
+    <h3>4. Search Functionality</h3>
+    <div class="demo-item">
+      <h4>Live Search</h4>
+      <div class="search-group">
+        <input [(ngModel)]="searchTerm" placeholder="Search items..." class="demo-input">
+        <button (click)="searchItems()" class="demo-button">Search</button>
+        <button (click)="clearSearch()" class="demo-button clear-button">Clear</button>
+      </div>
+      <div class="data-display" *ngIf="searchResults.length > 0">
+        <strong>Search Results:</strong>
+        <div class="data-list">
+          <div *ngFor="let result of searchResults" class="data-item">
+            {{ result }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 5. Error Handling -->
+  <div class="demo-section">
+    <h3>5. Error Handling</h3>
+    <div class="demo-item">
+      <h4>Error Handling</h4>
+      <button (click)="demonstrateErrorHandling()" class="demo-button">Demonstrate Error Handling</button>
+      <div class="error-display" *ngIf="errorMessage">
+        <strong>Error:</strong> {{ errorMessage }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Retry Logic</h4>
+      <button (click)="demonstrateRetry()" class="demo-button">Demonstrate Retry</button>
+      <div class="data-display" *ngIf="retryCount > 0">
+        <strong>Retry Count:</strong> {{ retryCount }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 6. Advanced Async Patterns -->
+  <div class="demo-section">
+    <h3>6. Advanced Async Patterns</h3>
+    <div class="demo-item">
+      <h4>Async Pipe Demo</h4>
+      <button (click)="demonstrateAsyncPipe()" class="demo-button">Demonstrate Async Pipe</button>
+      <p><em>Check console for output</em></p>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Start With Demo</h4>
+      <button (click)="demonstrateStartWith()" class="demo-button">Demonstrate Start With</button>
+      <p><em>Check console for output</em></p>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Async Patterns</h4>
+      <button (click)="demonstrateAsyncPatterns()" class="demo-button">Demonstrate Async Patterns</button>
+      <p><em>Check console for output</em></p>
+    </div>
+    
+    <div class="demo-item">
+      <h4>Async Operators</h4>
+      <button (click)="demonstrateAsyncOperators()" class="demo-button">Demonstrate Async Operators</button>
+      <p><em>Check console for output</em></p>
+    </div>
+  </div>
+  
+  <!-- 7. Controls -->
+  <div class="demo-section">
+    <h3>7. Controls</h3>
+    <div class="demo-item">
+      <button (click)="clearAll()" class="demo-button clear-button">Clear All Data</button>
+    </div>
+  </div>
+  
+  <!-- 8. Code Examples -->
+  <div class="demo-section">
+    <h3>8. Code Examples</h3>
+    <div class="code-examples">
+      <div class="code-block">
+        <h4>Basic Async Operations:</h4>
+        <pre><code>// Async data loading
+const asyncData$ = of('Async Data').pipe(delay(1000));
+
+// Interval data
+const intervalData$ = interval(1000).pipe(take(5));
+
+// Timer data
+const timerData$ = timer(2000, 1000).pipe(take(3));</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>Combination Operators:</h4>
+        <pre><code>// Combine Latest
+combineLatest([obs1$, obs2$]).subscribe(([val1, val2]) => &#123;
+  console.log('Combined:', val1, val2);
+&#125;);
+
+// Fork Join
+forkJoin([obs1$, obs2$, obs3$]).subscribe(results => &#123;
+  console.log('All completed:', results);
+&#125;);
+
+// Race
+race([obs1$, obs2$]).subscribe(winner => &#123;
+  console.log('Winner:', winner);
+&#125;);</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>Error Handling:</h4>
+        <pre><code>// Error handling
+observable$.pipe(
+  catchError(error => &#123;
+    console.error('Error:', error);
+    return of('Error handled');
+  &#125;)
+).subscribe();
+
+// Retry logic
+observable$.pipe(
+  retry(3),
+  catchError(error => of('Retry failed'))
+).subscribe();</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>Async Patterns:</h4>
+        <pre><code>// Promise to Observable
+const promise$ = of(Promise.resolve('Value'));
+
+// Observable to Promise
+observable$.toPromise().then(value => &#123;
+  console.log('Promise result:', value);
+&#125;);
+
+// Start with
+observable$.pipe(
+  startWith('Initial')
+).subscribe();</code></pre>
+      </div>
+    </div>
+  </div>
+</div>

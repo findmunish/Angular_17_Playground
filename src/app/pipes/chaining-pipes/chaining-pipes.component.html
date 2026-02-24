@@ -1,0 +1,110 @@
+<div class="chaining-pipes-demo">
+  <h3>Chaining Pipes Demo</h3>
+  <p class="description">Learn how to combine multiple pipes to create powerful data transformations.</p>
+  
+  <div class="demo-section">
+    <h4>Text Transformation Chain</h4>
+    <div class="demo-item">
+      <p><strong>Original:</strong> {{ originalText }}</p>
+      <p><strong>Chain: uppercase → slice → titlecase</strong></p>
+      <p><strong>Result:</strong> {{ originalText | uppercase | slice:0:10 | titlecase }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Date and Currency Chain</h4>
+    <div class="demo-item">
+      <p><strong>Original Date:</strong> {{ currentDate }}</p>
+      <p><strong>Chain: date → slice</strong></p>
+      <p><strong>Result:</strong> {{ currentDate | date:'full' | slice:0:20 }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Number and Currency Chain</h4>
+    <div class="demo-item">
+      <p><strong>Original Number:</strong> {{ price }}</p>
+      <p><strong>Chain: number → currency</strong></p>
+      <p><strong>Result:</strong> {{ price | number:'1.2-2' | currency:'USD' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>JSON and Slice Chain</h4>
+    <div class="demo-item">
+      <p><strong>Original Object:</strong></p>
+      <pre class="json-output">{{ complexObject | json }}</pre>
+      <p><strong>Chain: json → slice</strong></p>
+      <p><strong>Result:</strong> {{ complexObject | json | slice:0:50 }}...</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Async and Date Chain</h4>
+    <div class="demo-item">
+      <p><strong>Timer with Date Format:</strong></p>
+      <p><strong>Result:</strong> {{ timer$ | async | date:'medium' }}</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Interactive Chain Builder</h4>
+    <div class="interactive-demo">
+      <div class="input-group">
+        <label for="chainInput">Enter text to transform:</label>
+        <input 
+          type="text" 
+          id="chainInput" 
+          [(ngModel)]="userInput" 
+          placeholder="Type something here..."
+          class="text-input">
+      </div>
+      
+      <div class="chain-controls">
+        <h5>Select Pipes to Chain:</h5>
+        <div class="pipe-options">
+          <label class="pipe-option">
+            <input type="checkbox" [(ngModel)]="useUppercase"> Uppercase
+          </label>
+          <label class="pipe-option">
+            <input type="checkbox" [(ngModel)]="useLowercase"> Lowercase
+          </label>
+          <label class="pipe-option">
+            <input type="checkbox" [(ngModel)]="useTitlecase"> Titlecase
+          </label>
+          <label class="pipe-option">
+            <input type="checkbox" [(ngModel)]="useSlice"> Slice
+          </label>
+        </div>
+        
+        <div class="slice-controls" *ngIf="useSlice">
+          <label for="sliceStart">Start:</label>
+          <input type="number" id="sliceStart" [(ngModel)]="sliceStart" class="number-input">
+          <label for="sliceEnd">End:</label>
+          <input type="number" id="sliceEnd" [(ngModel)]="sliceEnd" class="number-input">
+        </div>
+      </div>
+      
+      <div class="chain-result">
+        <h5>Chain Result:</h5>
+        <div class="result-display">
+          <strong>Original:</strong> {{ userInput }}<br>
+          <strong>Transformed:</strong> {{ getChainedResult() }}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Best Practices for Chaining</h4>
+    <div class="tips">
+      <ul>
+        <li><strong>Order matters:</strong> Pipes are applied left to right</li>
+        <li><strong>Performance:</strong> Avoid heavy operations in pipes</li>
+        <li><strong>Readability:</strong> Break complex chains into multiple steps</li>
+        <li><strong>Async pipes:</strong> Should be last in the chain</li>
+        <li><strong>Error handling:</strong> Consider what happens if one pipe fails</li>
+      </ul>
+    </div>
+  </div>
+</div>

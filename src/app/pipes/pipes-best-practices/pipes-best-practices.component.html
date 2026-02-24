@@ -1,0 +1,142 @@
+<div class="best-practices-demo">
+  <h3>Pipes Best Practices</h3>
+  <p class="description">Learn the best practices for using pipes effectively in Angular applications.</p>
+  
+  <div class="demo-section">
+    <h4>Performance Best Practices</h4>
+    <div class="demo-item">
+      <h5>✅ Do's</h5>
+      <ul>
+        <li>Use pure pipes whenever possible</li>
+        <li>Avoid heavy computations in pipes</li>
+        <li>Use OnPush change detection strategy</li>
+        <li>Consider using services for complex transformations</li>
+        <li>Cache expensive operations</li>
+      </ul>
+      
+      <h5>❌ Don'ts</h5>
+      <ul>
+        <li>Don't use impure pipes unnecessarily</li>
+        <li>Don't perform HTTP requests in pipes</li>
+        <li>Don't mutate input data in pipes</li>
+        <li>Don't use pipes for side effects</li>
+        <li>Don't create pipes for simple string operations</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Code Organization</h4>
+    <div class="demo-item">
+      <h5>✅ Good Structure</h5>
+      <pre class="code-block">
+// pipes/shared-pipes.module.ts
+&#64;NgModule(&#123;
+  declarations: [CustomPipe1, CustomPipe2],
+  exports: [CustomPipe1, CustomPipe2]
+&#125;)
+export class SharedPipesModule &#123; &#125;
+
+// Use in component
+&#64;Component(&#123;
+  imports: [SharedPipesModule]
+&#125;)
+      </pre>
+      
+      <h5>❌ Avoid</h5>
+      <pre class="code-block">
+// Don't declare pipes in every component
+&#64;Component(&#123;
+  declarations: [CustomPipe] // Repeated everywhere
+&#125;)
+      </pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Error Handling</h4>
+    <div class="demo-item">
+      <h5>✅ Safe Pipe Implementation</h5>
+      <pre class="code-block">
+&#64;Pipe(&#123; name: 'safe' &#125;)
+export class SafePipe implements PipeTransform &#123;
+  transform(value: any): any &#123;
+    if (!value) return '';
+    try &#123;
+      return this.transformValue(value);
+    &#125; catch (error) &#123;
+      console.error('Pipe error:', error);
+      return 'Error in transformation';
+    &#125;
+  &#125;
+&#125;
+      </pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Testing Pipes</h4>
+    <div class="demo-item">
+      <h5>✅ Pipe Testing Example</h5>
+      <pre class="code-block">
+describe('CustomPipe', () =&gt; &#123;
+  let pipe: CustomPipe;
+  
+  beforeEach(() =&gt; &#123;
+    pipe = new CustomPipe();
+  &#125;);
+  
+  it('should transform input correctly', () =&gt; &#123;
+    expect(pipe.transform('test')).toBe('TEST');
+  &#125;);
+  
+  it('should handle null input', () =&gt; &#123;
+    expect(pipe.transform(null)).toBe('');
+  &#125;);
+&#125;);
+      </pre>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Common Pitfalls</h4>
+    <div class="demo-item">
+      <h5>⚠️ Common Mistakes</h5>
+      <ul>
+        <li><strong>Memory leaks:</strong> Not unsubscribing from observables in pipes</li>
+        <li><strong>Performance:</strong> Using impure pipes for simple transformations</li>
+        <li><strong>Side effects:</strong> Modifying component state in pipes</li>
+        <li><strong>Async operations:</strong> Using async pipe incorrectly</li>
+        <li><strong>Null handling:</strong> Not handling null/undefined values</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Advanced Tips</h4>
+    <div class="demo-item">
+      <h5>🚀 Pro Tips</h5>
+      <ul>
+        <li>Use pipe parameters for configuration</li>
+        <li>Chain pipes for complex transformations</li>
+        <li>Use async pipe with *ngIf for conditional rendering</li>
+        <li>Consider using pure functions instead of pipes</li>
+        <li>Monitor pipe performance in production</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Migration Tips</h4>
+    <div class="demo-item">
+      <h5>🔄 Angular Updates</h5>
+      <ul>
+        <li>Update deprecated pipes to new versions</li>
+        <li>Test pipes after Angular updates</li>
+        <li>Use Angular CLI for pipe generation</li>
+        <li>Follow Angular style guide</li>
+        <li>Use standalone pipes in Angular 14+</li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,141 @@
+<div class="async-pipe-demo">
+  <h3>Async Pipe Demo with REST API</h3>
+  <p class="description">Real-world examples using json-server and HTTP calls to demonstrate async pipe functionality.</p>
+  
+  <div class="demo-section">
+    <h4>🔄 Loading States</h4>
+    <div class="demo-item">
+      <p><strong>Loading Users:</strong> {{ isLoadingUsers$ | async }}</p>
+      <p><strong>Loading Posts:</strong> {{ isLoadingPosts$ | async }}</p>
+      <button (click)="loadUsers()" class="demo-btn">Load Users</button>
+      <button (click)="loadPosts()" class="demo-btn">Load Posts</button>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>👥 Users Data</h4>
+    <div class="demo-item">
+      <div *ngIf="users$ | async as users; else loadingUsers">
+        <h5>Users ({{ users.length }}):</h5>
+        <div class="data-grid">
+          <div *ngFor="let user of users" class="data-card">
+            <h6>{{ user.name }}</h6>
+            <p>{{ user.email }}</p>
+            <span class="role-badge" [class]="'role-' + user.role">{{ user.role }}</span>
+            <span class="status-badge" [class.active]="user.active">
+              {{ user.active ? 'Active' : 'Inactive' }}
+            </span>
+          </div>
+        </div>
+      </div>
+      <ng-template #loadingUsers>
+        <div class="loading-spinner">Loading users...</div>
+      </ng-template>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>📝 Posts Data</h4>
+    <div class="demo-item">
+      <div *ngIf="posts$ | async as posts; else loadingPosts">
+        <h5>Posts ({{ posts.length }}):</h5>
+        <div class="posts-list">
+          <div *ngFor="let post of posts" class="post-card">
+            <h6>{{ post.title }}</h6>
+            <p class="post-content">{{ post.content | slice:0:100 }}...</p>
+            <div class="post-meta">
+              <span class="post-tags">
+                <span *ngFor="let tag of post.tags" class="tag">{{ tag }}</span>
+              </span>
+              <span class="post-status" [class.published]="post.published">
+                {{ post.published ? 'Published' : 'Draft' }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ng-template #loadingPosts>
+        <div class="loading-spinner">Loading posts...</div>
+      </ng-template>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>🔍 Search with Debouncing</h4>
+    <div class="demo-item">
+      <input 
+        type="text" 
+        [(ngModel)]="searchQuery" 
+        (ngModelChange)="onSearchChange()"
+        placeholder="Search users..."
+        class="search-input">
+      <div *ngIf="searchResults$ | async as results">
+        <h5>Search Results ({{ results.length }}):</h5>
+        <div class="search-results">
+          <div *ngFor="let user of results" class="search-result">
+            {{ user.name }} - {{ user.email }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>⏱️ Real-time Data</h4>
+    <div class="demo-item">
+      <div *ngIf="realTimeData$ | async as data">
+        <h5>Live Data:</h5>
+        <div class="real-time-card">
+          <p><strong>Timestamp:</strong> {{ data.timestamp | date:'medium' }}</p>
+          <p><strong>Random Value:</strong> {{ data.randomValue }}</p>
+          <p><strong>Status:</strong> <span class="status-online">{{ data.status }}</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>❌ Error Handling</h4>
+    <div class="demo-item">
+      <div *ngIf="errorData$ | async as error; else noError">
+        <div class="error-display">
+          <strong>Error:</strong> {{ error }}
+        </div>
+      </div>
+      <ng-template #noError>
+        <div class="success-display">
+          <strong>Status:</strong> No errors
+        </div>
+      </ng-template>
+      <button (click)="triggerError()" class="demo-btn">Trigger Error</button>
+      <button (click)="clearError()" class="demo-btn">Clear Error</button>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>🐌 Slow API Call</h4>
+    <div class="demo-item">
+      <div *ngIf="slowData$ | async as data; else loadingSlow">
+        <h5>Slow API Response:</h5>
+        <pre class="json-output">{{ data | json }}</pre>
+      </div>
+      <ng-template #loadingSlow>
+        <div class="loading-spinner">This is a slow API call (3 seconds)...</div>
+      </ng-template>
+      <button (click)="loadSlowData()" class="demo-btn">Load Slow Data</button>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>💡 Best Practices</h4>
+    <div class="tips">
+      <ul>
+        <li><strong>Loading States:</strong> Use <code>*ngIf="data$ | async as data"</code> for conditional rendering</li>
+        <li><strong>Error Handling:</strong> Combine with error observables for robust error management</li>
+        <li><strong>Performance:</strong> Async pipe automatically unsubscribes, preventing memory leaks</li>
+        <li><strong>Chaining:</strong> Combine with other pipes: <code>{{ users$ | async | json }}</code></li>
+        <li><strong>Real-time:</strong> Perfect for live data updates and timers</li>
+      </ul>
+    </div>
+  </div>
+</div>

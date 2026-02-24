@@ -1,0 +1,69 @@
+<div class="pure-impure-demo">
+  <h3>Pure vs Impure Pipes Demo</h3>
+  <p class="description">Understand the difference between pure and impure pipes and their performance implications.</p>
+  
+  <div class="demo-section">
+    <h4>Pure Pipe (Default)</h4>
+    <div class="demo-item">
+      <p><strong>Pure pipes are called only when:</strong></p>
+      <ul>
+        <li>Input value changes</li>
+        <li>Pipe parameters change</li>
+        <li>Reference changes</li>
+      </ul>
+      <p><strong>Example:</strong> {{ text | uppercase }}</p>
+      <button (click)="updateText()" class="demo-btn">Update Text</button>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Impure Pipe</h4>
+    <div class="demo-item">
+      <p><strong>Impure pipes are called on every change detection cycle</strong></p>
+      <p><strong>Example:</strong> {{ text | impureUppercase }}</p>
+      <p><strong>Call Count:</strong> {{ callCount }}</p>
+      <button (click)="updateText()" class="demo-btn">Update Text</button>
+      <button (click)="triggerChangeDetection()" class="demo-btn">Trigger Change Detection</button>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Performance Comparison</h4>
+    <div class="demo-item">
+      <p><strong>Pure Pipe Performance:</strong></p>
+      <p>✅ Efficient - only runs when input changes</p>
+      <p>✅ Better performance for large datasets</p>
+      <p>✅ Angular optimizes pure pipes</p>
+      
+      <p><strong>Impure Pipe Performance:</strong></p>
+      <p>⚠️ Runs on every change detection cycle</p>
+      <p>⚠️ Can cause performance issues</p>
+      <p>⚠️ Use sparingly and only when necessary</p>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>When to Use Impure Pipes</h4>
+    <div class="tips">
+      <ul>
+        <li><strong>Date/Time pipes:</strong> When you need real-time updates</li>
+        <li><strong>Random data:</strong> When you need different output each time</li>
+        <li><strong>External state:</strong> When pipe depends on external variables</li>
+        <li><strong>Debugging:</strong> When you need to track every execution</li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="demo-section">
+    <h4>Best Practices</h4>
+    <div class="tips">
+      <ul>
+        <li>Always prefer pure pipes for better performance</li>
+        <li>Use impure pipes only when absolutely necessary</li>
+        <li>Consider using services for complex data transformations</li>
+        <li>Monitor performance impact of impure pipes</li>
+        <li>Document why a pipe is impure</li>
+      </ul>
+    </div>
+  </div>
+</div>

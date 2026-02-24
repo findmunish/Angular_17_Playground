@@ -1,0 +1,14 @@
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'filter',
+  standalone: true
+})
+export class FilterPipe implements PipeTransform {
+  transform(items: any[], field: string, value: string): any[] {
+    if (!items || !field || !value) return items;
+    return items.filter(item => 
+      item[field] && item[field].toString().toLowerCase().includes(value.toLowerCase())
+    );
+  }
+}

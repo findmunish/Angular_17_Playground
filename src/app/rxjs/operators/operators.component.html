@@ -1,0 +1,228 @@
+<div class="operators-demo">
+  <h2>RxJS Operators</h2>
+  <p class="description">Master the powerful operators that transform, filter, and combine observables.</p>
+  
+  <!-- 1. Transformation Operators -->
+  <div class="demo-section">
+    <h3>1. Transformation Operators</h3>
+    <div class="demo-item">
+      <h4>map() - Transform values</h4>
+      <button (click)="demonstrateMap()" class="demo-button">Demonstrate map()</button>
+      <div class="values-display">
+        <strong>Values (x * 2):</strong> {{ mapValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>filter() - Filter values</h4>
+      <button (click)="demonstrateFilter()" class="demo-button">Demonstrate filter()</button>
+      <div class="values-display">
+        <strong>Even numbers:</strong> {{ filterValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>scan() - Accumulate values</h4>
+      <button (click)="demonstrateScan()" class="demo-button">Demonstrate scan()</button>
+      <div class="values-display">
+        <strong>Running sum:</strong> {{ scanValues.join(', ') }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 2. Filtering Operators -->
+  <div class="demo-section">
+    <h3>2. Filtering Operators</h3>
+    <div class="demo-item">
+      <h4>take() - Take first N values</h4>
+      <button (click)="demonstrateTake()" class="demo-button">Demonstrate take()</button>
+      <div class="values-display">
+        <strong>First 5 values:</strong> {{ takeValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>distinctUntilChanged() - Remove duplicates</h4>
+      <button (click)="demonstrateDistinct()" class="demo-button">Demonstrate distinct()</button>
+      <div class="values-display">
+        <strong>Distinct values:</strong> {{ distinctValues.join(', ') }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 3. Utility Operators -->
+  <div class="demo-section">
+    <h3>3. Utility Operators</h3>
+    <div class="demo-item">
+      <h4>tap() - Side effects</h4>
+      <button (click)="demonstrateTap()" class="demo-button">Demonstrate tap()</button>
+      <div class="values-display">
+        <strong>Values with side effects:</strong> {{ tapValues.join(', ') }}
+        <br><em>Check console for tap output</em>
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>delay() - Delay emissions</h4>
+      <button (click)="demonstrateDelay()" class="demo-button">Demonstrate delay()</button>
+      <div class="values-display">
+        <strong>Delayed values:</strong> {{ delayValues.join(', ') }}
+        <br><em>Check console for delayed output</em>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 4. Error Handling -->
+  <div class="demo-section">
+    <h3>4. Error Handling</h3>
+    <div class="demo-item">
+      <h4>catchError() - Handle errors</h4>
+      <button (click)="demonstrateErrorHandling()" class="demo-button">Demonstrate catchError()</button>
+      <div class="values-display">
+        <strong>Error handled:</strong> {{ errorHandled ? 'Yes' : 'No' }}
+        <br><em>Check console for error handling</em>
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>retry() - Retry on error</h4>
+      <button (click)="demonstrateRetry()" class="demo-button">Demonstrate retry()</button>
+      <div class="values-display">
+        <strong>Retry attempts:</strong> {{ retryCount }}
+        <br><em>Check console for retry output</em>
+      </div>
+    </div>
+  </div>
+  
+  <!-- 5. Timing Operators -->
+  <div class="demo-section">
+    <h3>5. Timing Operators</h3>
+    <div class="demo-item">
+      <h4>debounceTime() - Debounce emissions</h4>
+      <button (click)="demonstrateDebounce()" class="demo-button">Demonstrate debounce()</button>
+      <div class="values-display">
+        <strong>Debounced values:</strong> {{ debounceValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>throttleTime() - Throttle emissions</h4>
+      <button (click)="demonstrateThrottle()" class="demo-button">Demonstrate throttle()</button>
+      <div class="values-display">
+        <strong>Throttled values:</strong> {{ throttleValues.join(', ') }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 6. Combination Operators -->
+  <div class="demo-section">
+    <h3>6. Combination Operators</h3>
+    <div class="demo-item">
+      <h4>switchMap() - Switch to new observable</h4>
+      <button (click)="demonstrateSwitchMap()" class="demo-button">Demonstrate switchMap()</button>
+      <div class="values-display">
+        <strong>SwitchMap values:</strong> {{ switchMapValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>mergeMap() - Merge observables</h4>
+      <button (click)="demonstrateMergeMap()" class="demo-button">Demonstrate mergeMap()</button>
+      <div class="values-display">
+        <strong>MergeMap values:</strong> {{ mergeMapValues.join(', ') }}
+      </div>
+    </div>
+    
+    <div class="demo-item">
+      <h4>concatMap() - Concatenate observables</h4>
+      <button (click)="demonstrateConcatMap()" class="demo-button">Demonstrate concatMap()</button>
+      <div class="values-display">
+        <strong>ConcatMap values:</strong> {{ concatMapValues.join(', ') }}
+      </div>
+    </div>
+  </div>
+  
+  <!-- 7. Controls -->
+  <div class="demo-section">
+    <h3>7. Controls</h3>
+    <div class="demo-item">
+      <button (click)="clearAllValues()" class="demo-button clear-button">Clear All Values</button>
+    </div>
+  </div>
+  
+  <!-- 8. Code Examples -->
+  <div class="demo-section">
+    <h3>8. Code Examples</h3>
+    <div class="code-examples">
+      <div class="code-block">
+        <h4>Transformation Operators:</h4>
+        <pre><code>// map() - Transform values
+observable$.pipe(
+  map(x => x * 2)
+)
+
+// filter() - Filter values
+observable$.pipe(
+  filter(x => x > 5)
+)
+
+// scan() - Accumulate values
+observable$.pipe(
+  scan((acc, curr) => acc + curr, 0)
+)</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>Filtering Operators:</h4>
+        <pre><code>// take() - Take first N values
+observable$.pipe(
+  take(5)
+)
+
+// distinctUntilChanged() - Remove duplicates
+observable$.pipe(
+  distinctUntilChanged()
+)</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>Error Handling:</h4>
+        <pre><code>// catchError() - Handle errors
+observable$.pipe(
+  catchError(error => of('Error handled'))
+)
+
+// retry() - Retry on error
+observable$.pipe(
+  retry(3)
+)</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>Timing Operators:</h4>
+        <pre><code>// debounceTime() - Debounce emissions
+observable$.pipe(
+  debounceTime(300)
+)
+
+// throttleTime() - Throttle emissions
+observable$.pipe(
+  throttleTime(1000)
+)</code></pre>
+      </div>
+      
+      <div class="code-block">
+        <h4>Combination Operators:</h4>
+        <pre><code>// switchMap() - Switch to new observable
+observable$.pipe(
+  switchMap(x => of(x * 2))
+)
+
+// mergeMap() - Merge observables
+observable$.pipe(
+  mergeMap(x => of(x * 2))
+)</code></pre>
+      </div>
+    </div>
+  </div>
+</div>
